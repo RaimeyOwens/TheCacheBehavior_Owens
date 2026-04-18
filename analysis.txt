@@ -1,0 +1,66 @@
+Raimey Owens
+Rize Course: Computer Systems
+04/20/22
+Assignment 8: Cache Behavior Analysis
+
+	•	Section 1: Performance Measurements
+	
+==========================================================================================
+Comparing row-major vs column-major matrix traversal
+
+Matrix Size:         1000 x 1000        2000 x 2000       4000 x 4000       8000 x 8000   
+ ==========================================================================================      
+Row-major:       |     1.90 ms     |      5.94 ms    |     27.33 ms     |     92.71 ms
+Column-major:    |     2.48 ms     |      14.57 ms   |     75.71 ms     |     340.69 ms
+Ratio (col/row): |      1.31x      |       2.45x     |      2.77x       |      3.67x
+========================================================================================== 
+
+	
+	•	Section 2: Optimization Level Comparison
+	
+
+==========================================================================================
+Comparing row-major vs column-major matrix traversal
+
+Optimization: | Matrix Size:     |   1000 x 1000   |    2000 x 2000  |    4000 x 4000   |   8000 x 8000   
+==========================================================================================================      
+              | Row-major:       |     1.98 ms     |      7.89 ms    |     23.29 ms     |     91.17 ms
+   -O0        | Column-major:    |     2.51 ms     |      15.55 ms   |     69.80 ms     |     342.83 ms
+              | Ratio (col/row): |      1.27x      |       1.97x     |      3.00x       |      3.76x
+
+==========================================================================================================      
+              | Row-major:       |     0.79 ms     |      3.15 ms    |     12.41 ms     |     38.19 ms
+   -O2        | Column-major:    |     1.68 ms     |      10.15 ms   |     62.92 ms     |     263.65 ms
+              | Ratio (col/row): |      2.12x      |       3.22x     |      5.07x       |      6.90x
+                
+========================================================================================================== 
+              | Row-major:       |     0.26 ms     |      1.14 ms    |     4.81 ms      |     14.51 ms
+   -O3        | Column-major:    |     1.66 ms     |      9.12 ms    |     62.36 ms     |     264.42 ms
+              | Ratio (col/row): |      6.44x      |       7.97x     |      12.95x      |      18.23x
+              
+==========================================================================================================
+
+. Does -O3 eliminate the performance gap between row-major and column-major? Explain in 2-3 sentences why or why not.
+
+Not at all. While -O3's row major performance is the best in comparison to -O0 and -O2, its column major performs about the same as -O2. So the performance gap is actually larger instead of being eliminated. This can also be shown by looking at the ration column. When looking at it we can see the ratio between column and row for -O3 is actually way larger than the ratios for -O0 and -O2 thus having a larger performance gap.
+
+	
+	•	Section 3: Assembly Analysis
+	
+	SCREEN SHOTS ADDED IN RIZE AS SEPERATE ATTATCHMENTS (I CAN'T ADD IT TO A TEXT FILE)
+	
+Do the two functions generate significantly different assembly? If the assembly is similar but performance differs dramatically, what does this tell you about where the performance difference originates?
+
+The number of instructions in each is about the same. The row_major has 25 lines while the column_major has 26 so they are very similar. What is interesting is that they actually look about the same besides some little movements of where the instructions are.They have similarities because both of the functions perfomr the same loop structure and arithmetic operations. More specifically, they have a loop nested inside another loop. The difference in it is actually due to memory access patterns and cache behavior.	
+	
+	•	Section 4: Cache Behavior Explanation
+	
+In Section 4, write 2-3 paragraphs (300-400 words) explaining why row-major traversal outperforms column-major traversal. Your explanation must address:
+	•	How C stores 2D arrays in memory (row-major layout)
+	•	What happens when the CPU fetches a cache line during row-major access
+	•	What happens when the CPU fetches a cache line during column-major access
+	•	Why the compiler cannot fix this problem through optimization
+	
+In 3-4 sentences at the end of Section 4, explain how understanding cache behavior applies to your final project. What data structures will you use? How will you ensure your access patterns are cache-friendly?
+
+
